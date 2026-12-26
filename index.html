@@ -1,69 +1,63 @@
 <!doctype html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827">
-<title>KS NearbyPrint</title>
+<meta name="theme-color" content="#0b1020">
+<title>KS NearbyPrint — Scan & Print</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364f;--muted:#9aabc2;--blue:#60a5fa;--white:#f5f8ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#18365a 0,transparent 35%),var(--bg);color:var(--white);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:24px 18px 14px;max-width:960px;margin:auto}h1{margin:0;font-size:clamp(28px,6vw,42px)}header p{color:var(--muted);margin:8px 0}
-main{max-width:960px;margin:auto;padding:12px 18px 40px;display:grid;gap:16px}.card{background:rgba(18,29,48,.94);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 32px #0003}
-h2{font-size:19px;margin:0 0 12px}.muted{color:var(--muted);font-size:14px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-button,.filebtn{border:0;border-radius:12px;padding:12px 16px;background:var(--blue);color:#071426;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-button.secondary,.filebtn.secondary{background:#26364f;color:var(--white)}button:disabled{opacity:.45;cursor:not-allowed}
-input[type=file]{display:none}#preview{width:100%;max-height:55vh;object-fit:contain;border-radius:12px;background:#08101d;margin-top:14px;display:none}
-#status{padding:12px;border-radius:12px;background:#0b1627;color:#b9d6ff;margin-top:12px;font-size:14px;word-break:break-word}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:#bfdbfe;font-size:12px;margin-bottom:10px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:0 18px 24px}
+:root{color-scheme:dark;--bg:#0b1020;--line:#2a3957;--text:#f4f7ff;--muted:#aab7ce;--blue:#75aaff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#244675 0,transparent 38%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{max-width:980px;margin:auto;padding:25px 18px 12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#8dbaff,#4d7de0);display:grid;place-items:center;color:#08152b;font-size:25px;font-weight:900}h1{font-size:clamp(25px,6vw,38px);margin:0}.sub{color:var(--muted);margin:8px 0 0}
+main{max-width:980px;margin:auto;padding:12px 18px 42px;display:grid;gap:15px}.grid{display:grid;gap:15px}.card{background:linear-gradient(145deg,#17233a,#111a2c);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 15px 40px #0003}h2{font-size:18px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.55;margin:0}.step{font-size:11px;color:#a8caff;letter-spacing:1.2px;font-weight:800;margin-bottom:8px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+button,.filebtn{border:0;border-radius:12px;padding:12px 15px;background:var(--blue);color:#08152b;font-weight:750;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px}button.secondary,.filebtn.secondary{background:#293955;color:var(--text)}button.outline{background:transparent;border:1px solid #496083;color:var(--text)}button:disabled{opacity:.4;cursor:not-allowed}
+input[type=file]{display:none}.drop{margin-top:14px;padding:20px 12px;border:1px dashed #55709a;border-radius:15px;text-align:center;background:#0d1729}.drop strong{display:block;margin:5px 0}.drop span{color:var(--muted);font-size:12px}
+#preview{width:100%;max-height:54vh;object-fit:contain;border-radius:13px;background:#08101d;margin-top:14px;display:none}#pdfFrame{width:100%;height:420px;border:0;border-radius:12px;margin-top:14px;display:none;background:white}
+#status{padding:12px 13px;border-radius:12px;background:#0c1729;color:#c7dcff;margin-top:13px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.pill{display:inline-flex;border:1px solid #3b5275;border-radius:99px;padding:5px 10px;color:#c5dcff;font-size:11px;font-weight:700}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.feature{display:grid;grid-template-columns:38px 1fr;gap:12px;margin-top:15px}.ico{width:36px;height:36px;border-radius:11px;background:#253958;display:grid;place-items:center;font-size:18px}.feature b{font-size:14px}.feature p{margin:3px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+#cameraArea{margin-top:14px}video{width:100%;max-height:55vh;background:#000;border-radius:13px}#canvas{display:none}.notice{border-left:3px solid #e5b85c;padding:9px 12px;background:#2a251b;color:#f4dca8;border-radius:7px;font-size:12px;line-height:1.5;margin-top:12px}
+footer{text-align:center;color:#8291aa;font-size:12px;padding:0 18px 25px}
+@media(min-width:760px){.grid{grid-template-columns:1.15fr .85fr}.wide{grid-column:1/-1}}
 </style>
 </head>
 <body>
-<header><span class="pill">YOUR DOCUMENT • YOUR PRINTER</span><h1>KS NearbyPrint</h1><p>Scan, preview and print documents from your phone or computer.</p></header>
-<main>
-<section class="card"><h2>1. Add a document</h2><p class="muted">Choose a PDF or image from your device, or capture a page with your camera.</p>
-<div class="actions"><label class="filebtn" for="file">Choose PDF / Image</label><input id="file" type="file" accept="application/pdf,image/*"><button class="secondary" id="cameraBtn">Open camera</button></div>
-<div id="cameraArea" hidden><video id="video" autoplay playsinline style="width:100%;margin-top:14px;border-radius:12px;background:#000"></video><div class="actions"><button id="captureBtn">Capture page</button><button class="secondary" id="closeCamera">Close camera</button></div><canvas id="canvas" hidden></canvas></div>
-<img id="preview" alt="Document preview"><div id="status" role="status">No document selected yet.</div>
+<header><div class="brand"><div class="logo">K</div><div><h1>KS NearbyPrint</h1><div class="sub">Scan • Preview • Share • Print</div></div></div></header>
+<main><div class="grid">
+<section class="card"><div class="step">01 / DOCUMENT</div><h2>अपना डॉक्यूमेंट जोड़ें</h2><p class="muted">मोबाइल से PDF या फोटो चुनें, या कैमरे से पेज स्कैन करें।</p>
+<div class="drop"><div style="font-size:30px">📄</div><strong>PDF या Image चुनें</strong><span>PDF, JPG, PNG, WEBP सपोर्टेड</span><div class="actions" style="justify-content:center"><label class="filebtn" for="file">＋ फ़ाइल चुनें</label><input id="file" type="file" accept="application/pdf,image/*"><button class="secondary" id="cameraBtn">📷 कैमरा खोलें</button></div></div>
+<div id="cameraArea" hidden><video id="video" autoplay playsinline></video><div class="actions"><button id="captureBtn">फोटो लें</button><button class="secondary" id="closeCamera">कैमरा बंद करें</button></div><canvas id="canvas"></canvas></div>
+<div id="status" role="status">अभी कोई डॉक्यूमेंट नहीं चुना गया है।</div><img id="preview" alt="Document preview"><iframe id="pdfFrame" title="PDF preview"></iframe>
 </section>
-<section class="card"><h2>2. Print</h2><p class="muted">Use your browser's print dialog and select a connected printer. PDF files open in a new tab for printing.</p><div class="actions"><button id="printBtn" disabled>Print document</button><button class="secondary" id="clearBtn" disabled>Clear</button></div></section>
-<section class="card"><h2>3. QR pairing and remote printing</h2><p class="muted">Secure QR pairing will connect your phone to a computer running the KS NearbyPrint Printer Agent. The agent will request approval before sending a job to the printer.</p><div class="pill">Planned next milestone</div></section>
-</main><footer>KS NearbyPrint • Starter version</footer>
+<section class="card"><div class="step">02 / ACTIONS</div><h2>डॉक्यूमेंट का इस्तेमाल करें</h2><p class="muted">फ़ाइल चुनने के बाद ये विकल्प चालू होंगे।</p>
+<div class="feature"><div class="ico">🖨️</div><div><b>Print / प्रिंट</b><p>ब्राउज़र के Print विकल्प से उपलब्ध प्रिंटर चुनें।</p></div></div>
+<div class="feature"><div class="ico">↗️</div><div><b>Share / शेयर</b><p>फ़ाइल को अपने फोन के शेयर मेन्यू से भेजें।</p></div></div>
+<div class="feature"><div class="ico">⬇️</div><div><b>Download / डाउनलोड</b><p>चुनी हुई फ़ाइल को दोबारा सेव करें।</p></div></div>
+<div class="actions"><button id="printBtn" disabled>🖨️ Print</button><button id="shareBtn" class="secondary" disabled>↗ Share</button><button id="downloadBtn" class="outline" disabled>↓ Download</button><button id="clearBtn" class="outline" disabled>Clear</button></div>
+<div class="notice">मोबाइल से प्रिंट तभी होगा जब प्रिंटर फोन/नेटवर्क से जुड़ा हो और डिवाइस में प्रिंट सेवा उपलब्ध हो।</div>
+</section>
+<section class="card wide"><div class="row"><div><div class="step">03 / CONNECT DEVICES</div><h2>QR से मोबाइल और कंप्यूटर जोड़ें</h2></div><span class="pill">NEXT DEVELOPMENT STEP</span></div>
+<p class="muted">अगले संस्करण में कंप्यूटर पर QR कोड और मोबाइल पर सुरक्षित पेयरिंग होगी। उसके बाद डॉक्यूमेंट कंप्यूटर तक भेजने और प्रिंट जॉब की अनुमति देने की सुविधा जोड़ी जाएगी।</p>
+<div class="feature"><div class="ico">🔐</div><div><b>Secure pairing</b><p>एक बार इस्तेमाल होने वाला कोड और डिवाइस की अनुमति।</p></div></div>
+<div class="feature"><div class="ico">💻</div><div><b>Computer print queue</b><p>कंप्यूटर पर आने वाली फ़ाइल देखकर यूज़र प्रिंट की मंज़ूरी देगा।</p></div></div>
+<div class="notice">QR pairing और remote computer printing अभी सक्रिय नहीं हैं। इनके लिए सुरक्षित बैकएंड और कंप्यूटर पर Printer Agent बनाना होगा।</div></section>
+</div></main><footer>KS NearbyPrint · आपका डॉक्यूमेंट, आपका नियंत्रण</footer>
 <script>
-const fileInput=document.getElementById('file'),preview=document.getElementById('preview'),statusBox=document.getElementById('status'),printBtn=document.getElementById('printBtn'),clearBtn=document.getElementById('clearBtn');
+const fileInput=document.getElementById('file'),preview=document.getElementById('preview'),pdfFrame=document.getElementById('pdfFrame'),statusBox=document.getElementById('status');
+const printBtn=document.getElementById('printBtn'),shareBtn=document.getElementById('shareBtn'),downloadBtn=document.getElementById('downloadBtn'),clearBtn=document.getElementById('clearBtn');
 let currentFile=null,objectUrl=null,stream=null;
 function setStatus(s){statusBox.textContent=s}
-function loadFile(file){
- if(!file)return;
- if(!(file.type.startsWith('image/')||file.type==='application/pdf')){setStatus('Please choose a PDF or image file.');return}
- currentFile=file;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(file);
- preview.style.display=file.type.startsWith('image/')?'block':'none';
- if(file.type.startsWith('image/'))preview.src=objectUrl;
- setStatus('Ready: '+file.name+' ('+Math.round(file.size/1024)+' KB)');
- printBtn.disabled=false;clearBtn.disabled=false;
-}
-fileInput.addEventListener('change',e=>loadFile(e.target.files[0]));
-printBtn.addEventListener('click',()=>{
- if(!currentFile)return;
- const url=URL.createObjectURL(currentFile),w=window.open(url,'_blank');
- if(!w){setStatus('Pop-up blocked. Allow pop-ups, then try again.');return}
- if(currentFile.type.startsWith('image/'))w.onload=()=>w.print();
- else setStatus('PDF opened in a new tab. Use the browser print option there.');
-});
-clearBtn.addEventListener('click',()=>{
- currentFile=null;fileInput.value='';preview.style.display='none';preview.removeAttribute('src');
- printBtn.disabled=true;clearBtn.disabled=true;if(objectUrl)URL.revokeObjectURL(objectUrl);setStatus('Document cleared.');
-});
-document.getElementById('cameraBtn').addEventListener('click',async()=>{
- try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});document.getElementById('video').srcObject=stream;document.getElementById('cameraArea').hidden=false;setStatus('Camera ready. Place the page in view and capture it.')}
- catch(e){setStatus('Camera unavailable: '+e.message+'. You can still choose an image from your device.')}
-});
-document.getElementById('captureBtn').addEventListener('click',()=>{
- const v=document.getElementById('video'),c=document.getElementById('canvas');c.width=v.videoWidth;c.height=v.videoHeight;
- c.getContext('2d').drawImage(v,0,0);c.toBlob(blob=>{if(blob)loadFile(new File([blob],'scanned-page.jpg',{type:'image/jpeg'}))},'image/jpeg',.92);
-});
 function stopCamera(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;document.getElementById('cameraArea').hidden=true}
-document.getElementById('closeCamera').addEventListener('click',stopCamera);
-window.addEventListener('beforeunload',()=>{stopCamera();if(objectUrl)URL.revokeObjectURL(objectUrl)});
+function loadFile(file){if(!file)return;if(!(file.type.startsWith('image/')||file.type==='application/pdf')){setStatus('कृपया PDF या image फ़ाइल चुनें।');return}
+if(objectUrl)URL.revokeObjectURL(objectUrl);currentFile=file;objectUrl=URL.createObjectURL(file);
+preview.style.display=file.type.startsWith('image/')?'block':'none';pdfFrame.style.display=file.type==='application/pdf'?'block':'none';
+if(file.type.startsWith('image/')){preview.src=objectUrl;pdfFrame.removeAttribute('src')}else{pdfFrame.src=objectUrl;preview.removeAttribute('src')}
+setStatus('तैयार: '+file.name+' · '+(file.size/1024).toFixed(1)+' KB');[printBtn,shareBtn,downloadBtn,clearBtn].forEach(b=>b.disabled=false)}
+fileInput.addEventListener('change',e=>loadFile(e.target.files[0]));
+printBtn.addEventListener('click',()=>{if(!currentFile)return;const w=window.open(objectUrl,'_blank');if(!w)setStatus('Pop-up blocked है। Browser में pop-ups allow करके फिर कोशिश करें।');else setStatus('फ़ाइल नए टैब में खुल गई है। वहाँ Print चुनें।')});
+shareBtn.addEventListener('click',async()=>{if(!currentFile)return;try{if(navigator.canShare&&navigator.canShare({files:[currentFile]}))await navigator.share({files:[currentFile],title:'KS NearbyPrint document'});else await navigator.share({title:currentFile.name,url:objectUrl,text:'Shared from KS NearbyPrint'})}catch(e){if(e.name!=='AbortError')setStatus('Share नहीं हो पाया: '+e.message)}});
+downloadBtn.addEventListener('click',()=>{if(!currentFile)return;const a=document.createElement('a');a.href=objectUrl;a.download=currentFile.name;a.click()});
+clearBtn.addEventListener('click',()=>{currentFile=null;fileInput.value='';preview.style.display='none';pdfFrame.style.display='none';preview.removeAttribute('src');pdfFrame.removeAttribute('src');if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=null;[printBtn,shareBtn,downloadBtn,clearBtn].forEach(b=>b.disabled=true);setStatus('फ़ाइल हटा दी गई है।')});
+document.getElementById('cameraBtn').addEventListener('click',async()=>{try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('इस browser में camera support नहीं है');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});document.getElementById('video').srcObject=stream;document.getElementById('cameraArea').hidden=false;setStatus('कैमरा चालू है। पेज को फ्रेम में रखकर फोटो लें।')}catch(e){setStatus('कैमरा नहीं खुला: '+e.message+'। आप फ़ाइल चुन सकते हैं।')}});
+document.getElementById('captureBtn').addEventListener('click',()=>{const v=document.getElementById('video'),c=document.getElementById('canvas');if(!v.videoWidth){setStatus('कैमरा तैयार होने तक रुकें।');return}c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(blob=>{if(blob)loadFile(new File([blob],'KS-scan-'+Date.now()+'.jpg',{type:'image/jpeg'}))},'image/jpeg',.94)});
+document.getElementById('closeCamera').addEventListener('click',stopCamera);window.addEventListener('beforeunload',()=>{stopCamera();if(objectUrl)URL.revokeObjectURL(objectUrl)});
 </script></body></html>
